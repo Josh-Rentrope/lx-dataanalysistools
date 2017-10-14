@@ -1,0 +1,507 @@
+
+<html>
+
+<head>
+<meta http-equiv="expires" content="-1">
+<meta http-equiv="pragma" content="no-cache">
+<meta name="GENERATOR" content="Microsoft FrontPage 6.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>Counter Data</title>
+</head>
+
+<script language="JavaScript">
+
+var TargetWindow
+
+function OutputThisPage()
+{
+	window.document.MainForm.action = "CounterData.asp";
+	window.document.MainForm.target = "CounterData";
+	window.document.MainForm.ButtonPressed.value = "Submit";
+}
+
+function OutputGraph(CountyID, StationID, Direction, Title, TotalHours, Date1, Time1)
+{
+	var URL = "Graph.asp";
+	var Target = "Graph";
+	window.document.MainForm.action = URL;
+	window.document.MainForm.target = Target;
+	window.document.MainForm.CountyID.value = CountyID;
+	window.document.MainForm.StationID.value = StationID;
+	window.document.MainForm.Direction.value = Direction;
+	window.document.MainForm.Title.value = Title;
+	window.document.MainForm.TotalHours.value = TotalHours;
+	window.document.MainForm.Date1.value = Date1;
+	window.document.MainForm.Time1.value = Time1;
+	TargetWindow = window.open(URL,Target);
+	TimerID = setTimeout("SubmitMainForm()",100);
+}
+
+function OutputImagePlayer(CountyID, StationID, Direction, Title)
+{
+	var URL = "ImagePlayer.asp";
+	var Target = "ImagePlayer";
+	window.document.MainForm.action = URL;
+	window.document.MainForm.target = Target;
+	window.document.MainForm.CountyID.value = CountyID;
+	window.document.MainForm.StationID.value = StationID;
+	window.document.MainForm.Direction.value = Direction;
+	window.document.MainForm.Title.value = Title;
+	TargetWindow = window.open(URL,Target);
+	TimerID = setTimeout("SubmitMainForm()",100);
+}
+
+function SubmitMainForm()
+{
+	window.document.MainForm.submit();
+	TargetWindow.focus();
+}
+
+</script>
+<body>
+
+<form name="MainForm" method="POST" action="CounterData.asp" style="position: absolute; top: 0">
+	<table border="1" cellpadding="0" cellspacing="0" width="600">
+		<tr>
+			<td>
+			
+<head>
+<meta name="GENERATOR" content="Microsoft FrontPage 6.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+</head>
+
+
+<table border="0" width="100%" cellpadding="0">
+  <tr>
+    <td width="25%"><a href="http://www.myflorida.com/"><img border="0" src="../images/myflorida_sm.gif" alt="Click here to go to MyFlorida.com"></a></td>
+    <td width="50%" align="center"><font face="Arial, Helvetica, Verdana"><b>Traffic
+      Information</b></font></td>
+    <td width="25%" align="right"><font face="Arial, Helvetica, Verdana" size="2"><a href="Help.asp" target="_blank" title="Opens Help Page in a new browser window.">Help</a></font></td>
+  </tr>
+</table>
+</td>
+		</tr>
+		<tr>
+			<td align="center">
+			<table border="1" cellpadding="1" cellspacing="1" bgcolor="#FFFFFF" width="100%">
+				<tr>
+					<td valign="middle" align="center" colspan="3">
+					<table border="0" cellpadding="5" cellspacing="0" width="100%">
+						<tr>
+							<td><font face="Arial, Helvetica, Verdana" size="2">
+							<b>Counter 0130 on I-4 in ORANGE County, near ORLANDO</b><br>
+							<img border="0" src="images/Icon1.gif">-Polling DAILY; displays Historical Average 
+							for a<br>
+&nbsp;&nbsp;&nbsp; <select size="1" name="DayDropDown">
+							<option value="0" >Sunday
+							</option>
+							
+							<option value="1" >Monday
+							</option>
+							
+							<option value="2" selected>Tuesday
+							</option>
+							
+							<option value="3" >Wednesday
+							</option>
+							
+							<option value="4" >Thursday
+							</option>
+							
+							<option value="5" >Friday
+							</option>
+							
+							<option value="6" >Saturday
+							</option>
+							</select> in
+							<select size="1" name="MonthDropDown">
+							<option value="0" >January
+							</option>
+							
+							<option value="1" >February
+							</option>
+							
+							<option value="2" >March
+							</option>
+							
+							<option value="3" >April
+							</option>
+							
+							<option value="4" >May
+							</option>
+							
+							<option value="5" >June
+							</option>
+							
+							<option value="6" >July
+							</option>
+							
+							<option value="7" >August
+							</option>
+							
+							<option value="8" >September
+							</option>
+							
+							<option value="9" selected>October
+							</option>
+							
+							<option value="10" >November
+							</option>
+							
+							<option value="11" >December
+							</option>
+							</select>&nbsp;
+							<input language="JavaScript" type="submit" value="Submit" onclick="OutputThisPage()" name="SubmitButton"><br>
+							*Hist VPH - Historical volume of traffic in Vehicles 
+							Per Hour<input type="hidden" name="ButtonPressed" value="Nothing"></font></td>
+							<td align="right">
+							<table border="2" cellpadding="2" cellspacing="0" bordercolor="#000000" bordercolordark="#000000" bordercolorlight="#000000">
+								<tr>
+									<td>
+									<p align="center">
+									<font face="Arial, Helvetica, Verdana" size="1">
+									SPEED</font><br>
+									<font face="Arial, Helvetica, Verdana" size="3">
+									<b>55</b></font><br>
+									<font face="Arial, Helvetica, Verdana" size="1">
+									LIMIT</font></p>
+									</td>
+								</tr>
+							</table>
+							</td>
+						</tr>
+					</table>
+					</td>
+				</tr>
+				<tr>
+					<td valign="middle" align="center"><b>
+					<font face="Arial, Helvetica, Verdana" size="2">Hour<br>
+					</font></b><font face="Arial, Helvetica, Verdana" size="2">Eastern 
+					Time Zone</font></td>
+					<td valign="middle" align="center"><b>
+					<font face="Arial, Helvetica, Verdana" size="2">East-Bound<br>
+					*Hist VPH</font></b></td>
+					<td valign="middle" align="center"><b>
+					<font face="Arial, Helvetica, Verdana" size="2">West-Bound<br>
+					*Hist VPH</font></b></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">12am-1am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">2767
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">2147
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">1am-2am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">1650
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">1996
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">2am-3am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">1020
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">2472
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">3am-4am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">640
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">1233
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">4am-5am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">557
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">907
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">5am-6am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">947
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">1460
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">6am-7am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">1758
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">2606
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">7am-8am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">2773
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">3848
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">8am-9am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4015
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4171
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">9am-10am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4836
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4822
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">10am-11am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5219
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5195
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">11am-12pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5272
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5310
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">12pm-1pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5104
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5197
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">1pm-2pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5179
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5068
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">2pm-3pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5164
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5217
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">3pm-4pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5405
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5258
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">4pm-5pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5732
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5096
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">5pm-6pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5905
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5064
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">6pm-7pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5727
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4760
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">7pm-8pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">5017
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4702
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">8pm-9pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4589
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4460
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">9pm-10pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4367
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4187
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">10pm-11pm
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4403
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4281
+					</font></td>
+				</tr>
+				
+				<tr>
+					<td valign="middle" align="center">
+					<font face="Arial, Helvetica, Verdana" size="2">11pm-12am
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">4317
+					</font></td>
+					<td valign="middle" align="right">
+					<font face="Arial, Helvetica, Verdana" size="2">3158
+					</font></td>
+				</tr>
+				
+			</table>
+			 </td>
+		</tr>
+		<tr>
+			<td>
+			<table border="0" width="100%" cellpadding="0">
+  <tr>
+    <td width="20%"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="../images/OISLogosm.jpg" width="95" height="50" alt="Logo of the Florida Department of Transportation, Office of Information Systems"></font></td>
+    <td width="60%" align="center"><font face="Arial, Helvetica, Verdana" size="2">E-mail
+      questions and comments to:<br>
+      <a href="mailto:FDOT.ServiceDesk@dot.state.fl.us" title="Service Desk - Opens E-mail Application.">Florida
+      Department of Transportation's Service Desk</a></font></td>
+    <td width="20%" align="right"></td>
+  </tr>
+</table>
+
+</td>
+		</tr>
+	</table>
+	<input type="hidden" name="CountyID" value="75">
+	<input type="hidden" name="StationID" value="0130">
+	<input type="hidden" name="Title" value="">
+	<input type="hidden" name="Date1" value="">
+	<input type="hidden" name="Time1" value="">
+	<input type="hidden" name="TotalHours" value="">
+	<input type="hidden" name="Direction" value="">
+</form>
+
+</body>
+
+</html>
