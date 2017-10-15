@@ -45,40 +45,66 @@ monthArray = ["January","February","March","April","May","June","July","August",
 timeArray = [str(x%24)+"-"+str((x+1)%24) for x in range(24)]
 direction = "East"
 #print (timeArray)
-county=75
-station = "0130"
-state = "FL"
-if len(sys.argv) == 3:
-	county = int(sys.argv[1])
-	station = sys.argv[2]
+#county=75
+#station = "0130"
+#if len(sys.argv) == 3:
+#	county = int(sys.argv[1])
+#	station = sys.argv[2]
 
-workbook = xlwt.Workbook()
-for month in range(len(monthArray)):
-	sheet = workbook.add_sheet(monthArray[month])
-	row = 0;
-	sheet.write(row, 0, monthArray[month])
-	sheet.write(row, 1, direction)
-	sheet.write(row, 3, "Station" + str(station))
-	row +=1
-	sheet.write(row, 0, "Day")
-	sheet.write(row, 1, "Time")
-	sheet.write(row, 2, "Direction")
-	sheet.write(row, 3, "ContraDirection")
-	row +=1
-	for day in range(len(dayArray)):
-		curlCommand= """curl -d "DayDropDown="""+str(day)+"""&MonthDropDown="""+str(month)+"""&CountyID="""+str(county)+"""&StationID="""+station+"""\" -H "Content-Type: application/x-www-form-urlencoded" -X POST http://www3.dot.state.fl.us/trafficinformation/CounterData.asp"""
-		htmlData = os.popen(curlCommand).read()
-		parser = MyHTMLParser()
-		parser.feed(htmlData)
-		for i in range(len(timeArray)):
-			sheet.write(row, 0, dayArray[day])
-			sheet.write(row, 1, timeArray[i])
-			sheet.write(row, 2, parser.data[i][1])
-			sheet.write(row, 3, parser.data[i][2])
-			#sheet.write(row, 3, parser.data[i][2])
-			row+=1
-		#row+=1
-workbook.save(state+'Station'+str(station)+'.xls')
+state = "FL"
+
+class FLDeviceHTMLParser(HTMLParser):
+	def handle_starttag(self, tag, attrs):
+		
+		for name, value in attrs:
+			if name == 'href' and value[0:10]=="javascript":
+				tupleV = eval(value[28:])
+				self.devices.append([int(tupleV[0]),tupleV[1]])
+		
+			
+
+	def handle_endtag(self, tag):
+		pass
+
+	def handle_data(self, data):
+		pass
+	
+	devices = []
+	
+htmlData = open("devices.html").read()
+deviceParser = FLDeviceHTMLParser()
+deviceParser.feed(htmlData)
+#print(deviceParser.devices)
+for device in deviceParser.devices:
+	county= device[0]
+	station = device[1]
+	workbook = xlwt.Workbook()
+	for month in range(len(monthArray)):
+		sheet = workbook.add_sheet(monthArray[month])
+		row = 0;
+		sheet.write(row, 0, monthArray[month])
+		sheet.write(row, 1, direction)
+		sheet.write(row, 3, "Station" + str(station))
+		row +=1
+		sheet.write(row, 0, "Day")
+		sheet.write(row, 1, "Time")
+		sheet.write(row, 2, "Direction")
+		sheet.write(row, 3, "ContraDirection")
+		row +=1
+		for day in range(len(dayArray)):
+			curlCommand= """curl -d "DayDropDown="""+str(day)+"""&MonthDropDown="""+str(month)+"""&CountyID="""+str(county)+"""&StationID="""+station+"""\" -H "Content-Type: application/x-www-form-urlencoded" -X POST http://www3.dot.state.fl.us/trafficinformation/CounterData.asp"""
+			htmlData = os.popen(curlCommand).read()
+			parser = MyHTMLParser()
+			parser.feed(htmlData)
+			for i in range(len(timeArray)):
+				sheet.write(row, 0, dayArray[day])
+				sheet.write(row, 1, timeArray[i])
+				sheet.write(row, 2, parser.data[i][1])
+				sheet.write(row, 3, parser.data[i][2])
+				#sheet.write(row, 3, parser.data[i][2])
+				row+=1
+			#row+=1
+	workbook.save(state+'Station'+str(station)+'.xls')
 
 
 #xl_workbook = xlrd.open_workbook(fname)

@@ -1,0 +1,388 @@
+ 
+<html>
+
+<head>
+<meta http-equiv="expires" content="-1">
+<meta http-equiv="pragma" content="no-cache">
+<meta name="GENERATOR" content="Microsoft FrontPage 6.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+<title>Traffic Information Main Page</title>
+<style type="text/css">
+<!--
+.legend      { position: absolute; visibility: visible; top: 160; left: 0; z-index: 1; 
+               font-family: Arial, Helvetica, Verdana }
+.icon        { position: absolute; top: 0; left: 0; z-index: 2; font-size: 0px }
+.map         { position: relative; z-index: 0 }
+-->
+</style>
+</head>
+
+<script LANGUAGE="JavaScript">
+
+var TargetWindow;
+var LastIconObject;
+
+function HighLightIcon(IconObject)
+{
+	if (LastIconObject)
+	{
+		LastIconObject.style.border = "";
+		LastIconObject.style.pixelTop = LastIconObject.style.pixelTop + 2;
+		LastIconObject.style.pixelLeft = LastIconObject.style.pixelLeft + 2;
+	}
+	LastIconObject = IconObject;
+	IconObject.style.border = "2 blue solid";
+	IconObject.style.pixelTop = IconObject.style.pixelTop - 2;
+	IconObject.style.pixelLeft = IconObject.style.pixelLeft - 2;
+}
+
+function OutputThisPage()
+{
+	window.document.MainForm.action = "default.asp";
+	window.document.MainForm.target = "Main";
+}
+
+function OutputCounterData(CountyID, StationID)
+{
+	var URL = "CounterData.asp";
+	var Target = "CounterData";
+	
+	window.document.MainForm.action = URL;
+	window.document.MainForm.target = Target;
+	window.document.MainForm.CountyID.value = CountyID;
+	window.document.MainForm.StationID.value = StationID;
+	TargetWindow = window.open(URL,Target);
+	TimerID = setTimeout("SubmitMainForm()",100);
+}
+
+function SubmitMainForm()
+{
+	window.document.MainForm.submit();
+	TargetWindow.focus();
+}
+
+</script>
+
+<body>
+
+<form name="MainForm" method="POST" action="default.asp" style="position: absolute; top: 0">
+  <input type="hidden" name="CountyID" value="Nothing"><input type="hidden" name="StationID" value="Nothing">
+  <table border="1" cellpadding="0" cellspacing="0" width="600">
+    <tr>
+      <td>
+<head>
+<meta name="GENERATOR" content="Microsoft FrontPage 6.0">
+<meta name="ProgId" content="FrontPage.Editor.Document">
+</head>
+
+
+<table border="0" width="100%" cellpadding="0">
+  <tr>
+    <td width="25%"><a href="http://www.myflorida.com/"><img border="0" src="../images/myflorida_sm.gif" alt="Click here to go to MyFlorida.com"></a></td>
+    <td width="50%" align="center"><font face="Arial, Helvetica, Verdana"><b>Traffic
+      Information</b></font></td>
+    <td width="25%" align="right"><font face="Arial, Helvetica, Verdana" size="2"><a href="Help.asp" target="_blank" title="Opens Help Page in a new browser window.">Help</a></font></td>
+  </tr>
+</table>
+</td>
+    </tr>
+    <tr>
+      <td>
+        <div id="Map" class="map">
+          <img border="1" src="images/State600By600.gif" alt="An image of Florida showing major roads and the location of traffic counters." width="600" height="600">
+          <div id="Legend" class="legend">
+            <table border="0" cellpadding="2" cellspacing="0" width="250" style="border: 1 solid #000000; padding-top: 0" bgcolor="#FFFFFF">
+              <tr>
+                <td colspan="3" align="center"><b><font face="Arial, Helvetica, Verdana" size="2">Click
+                  traffic counter icons on the map</font></b></td>
+              </tr>
+              <tr>
+                <td nowrap><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon0.gif" alt="A traffic counter set for Polling DISABLED; displays Historical Average." width="7" height="7"></font></td>
+                <td nowrap><font face="Arial, Helvetica, Verdana" size="2">-</font></td>
+                <td><font face="Arial, Helvetica, Verdana" size="2">Polling DISABLED; displays Historical Average</font></td>
+              </tr>
+              <tr>
+                <td nowrap><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="A traffic counter set for Polling DAILY; displays Historical Average." width="9" height="9"></font></td>
+                <td nowrap><font face="Arial, Helvetica, Verdana" size="2">-</font></td>
+                <td><font face="Arial, Helvetica, Verdana" size="2">Polling DAILY; displays Historical Average</font></td>
+              </tr>
+              <tr>
+                <td nowrap><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon2.gif" alt="A traffic counter set for Polling HOURLY; displays Current Count VS. Historical Average." width="11" height="11"></font></td>
+                <td nowrap><font face="Arial, Helvetica, Verdana" size="2">-</font></td>
+                <td><font face="Arial, Helvetica, Verdana" size="2">Polling HOURLY; displays Current Count VS. Historical Average</font></td>
+              </tr>
+              <tr>
+                <td nowrap colspan="3">
+				<p align="center"><b>
+				<font face="Arial, Helvetica, Verdana" size="2">Note: Counters 
+				use the time zone<br>
+				in which they are located.</font></b></td>
+              </tr>
+            </table>
+          </div>
+          
+          <div id="Icon1" class="icon" style="left:108; top:20" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('60','0346')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0346 on US-331 in WALTON County, near ALABAMA State Line - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon2" class="icon" style="left:150; top:20" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('53','0247')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0247 on SR-77 in JACKSON County, near GEORGIA - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon3" class="icon" style="left:159; top:45" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('61','0254')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0254 on SR-77 in WASHINGTON County, near CHIPLEY - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon4" class="icon" style="left:508; top:315" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('89','0334')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0334 on I-95 in MARTIN County, near STUART - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon5" class="icon" style="left:375; top:258" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('10','0106')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0106 on I-4 in HILLSBOROUGH County, near PLANT CITY - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon6" class="icon" style="left:328; top:134" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('34','0116')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0116 on US-19 in LEVY County, near CHIEFLAND - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon7" class="icon" style="left:366; top:313" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('17','0225')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0225 on I-75 in SARASOTA County, near SARASOTA - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon8" class="icon" style="left:312; top:49" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('32','0112')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0112 on I-75 in HAMILTON County, near GEORGIA LINE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon9" class="icon" style="left:25; top:53" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('48','0156')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0156 on I-10 in ESCAMBIA County, near ALABAMA LINE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon10" class="icon" style="left:215; top:55" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('50','0220')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0220 on I-10 in GADSDEN County, near QUINCY - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon11" class="icon" style="left:157; top:20" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('53','0050')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0050 on US-231 in JACKSON County, near ALABAMA LINE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon12" class="icon" style="left:162; top:38" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('53','0218')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0218 on I-10 in JACKSON County, near MARIANNA - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon13" class="icon" style="left:415; top:40" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('74','0132')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0132 on I-95 in NASSAU County, near GEORGIA LINE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon14" class="icon" style="left:515; top:482" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('90','0164')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0164 on US-1 in MONROE County, near KEY LARGO - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon15" class="icon" style="left:460; top:245" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('92','0065')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0065 on US-192 in OSCEOLA County, near HOLOPAW - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon16" class="icon" style="left:534; top:349" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('93','0217')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0217 on I-95 in PALM BEACH County, near JUPITER - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon17" class="icon" style="left:329; top:73" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('37','0238')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0238 on I-10 in SUWANNEE County, near LIVE OAK - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon18" class="icon" style="left:489; top:360" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('93','0268')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0268 on US-27 in PALM BEACH County, near SOUTH BAY - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon19" class="icon" style="left:512; top:303" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('94','0260')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0260 on I-95 in ST. LUCIE County, near FT. PIERCE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon20" class="icon" style="left:451; top:136" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('73','0292')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0292 on I-95 in FLAGLER County, near BUNNELL - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon21" class="icon" style="left:501; top:295" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('97','0421')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0421 on TURNPIKE in ST. LUCIE County, near FT. PIERCE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon22" class="icon" style="left:344; top:81" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('29','0320')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0320 on I-75 in COLUMBIA County, near LAKE CITY - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon23" class="icon" style="left:444; top:322" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('09','0327')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0327 on US-27 in HIGHLANDS County, near VENUS - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon24" class="icon" style="left:170; top:80" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('47','0328')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0328 on SR-71 in CALHOUN County, near WEWAHITCHKA - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon25" class="icon" style="left:424; top:403" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('03','0351')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0351 on I-75 in COLLIER County, near GOLDENGATE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon26" class="icon" style="left:28; top:21" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('48','0348')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0348 on US-29 in ESCAMBIA County, near CENTURY - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon27" class="icon" style="left:245; top:43" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('55','0349')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0349 on US-319 in LEON County, near GEORGIA LINE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon28" class="icon" style="left:382; top:110" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('28','0018')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0018 on US-301 in BRADFORD County, near WALDO - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon29" class="icon" style="left:111; top:41" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('60','0287')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0287 on I-10 in WALTON County, near DEFUNIAK SPGS. - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon30" class="icon" style="left:229; top:81" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('59','0296')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0296 on US-319 in WAKULLA County, near CRAWFORDVILLE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon31" class="icon" style="left:381; top:166" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('36','0317')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0317 on I-75 in MARION County, near OCALA - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon32" class="icon" style="left:468; top:219" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('75','0336')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0336 on BEE LINE in ORANGE County, near TITUSVILLE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon33" class="icon" style="left:396; top:342" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('01','0350')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0350 on I-75 in CHARLOTTE County, near PUNTA GORDA - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon34" class="icon" style="left:370; top:237" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('14','0190')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0190 on I-75 in PASCO County, near ZEPHYRHILLS - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon35" class="icon" style="left:450; top:520" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('90','0227')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0227 on US-1 in MONROE County, near BIG PINE KEY - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon36" class="icon" style="left:468; top:427" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('03','0270')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0270 on US-41 in COLLIER County, near NAPLES - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon37" class="icon" style="left:341; top:251" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('14','0199')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0199 on US-19 in PASCO County, near NEW PORT RICHEY - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon38" class="icon" style="left:435; top:217" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('75','0130')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0130 on I-4 in ORANGE County, near ORLANDO - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon39" class="icon" style="left:423; top:128" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('76','0105')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0105 on US-17 in PUTNAM County, near SAN MATEO - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon40" class="icon" style="left:526; top:412" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('86','0331')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0331 on I-95 in BROWARD County, near HALLANDALE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon41" class="icon" style="left:515; top:439" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('97','0267')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0267 on TURNPIKE in MIAMI-DADE County, near MIAMI - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon42" class="icon" style="left:528; top:370" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('97','0413')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0413 on TURNPIKE in PALM BEACH County, near DELRAY BEACH - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon43" class="icon" style="left:528; top:343" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('97','0417')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0417 on TURNPIKE in PALM BEACH County, near JUPITER - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon44" class="icon" style="left:507; top:404" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('86','0357')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0357 on I-75 in BROWARD County, near SR93/BROWARD CO - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon45" class="icon" style="left:419; top:213" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('97','0428')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0428 on TURNPIKE in LAKE County, near WINTER GARDEN - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon46" class="icon" style="left:363; top:223" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('97','0406')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0406 on SUNCOAST in HERNANDO County, near BROOKSVILLE, S of  SR50 - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon47" class="icon" style="left:449; top:210" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('75','0104')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0104 on SR 50 in ORANGE County, near BITHLO - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon48" class="icon" style="left:484; top:225" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('70','0113')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0113 on SR 520 in BREVARD County, near MERRITT ISLAND - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon49" class="icon" style="left:476; top:215" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('70','0223')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0223 on SR 407 in BREVARD County, near BEELINE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon50" class="icon" style="left:474; top:203" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('70','0322')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0322 on I-95 in BREVARD County, near MIMS - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon51" class="icon" style="left:384; top:204" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('18','0358')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0358 on I-75 in SUMTER County, near BUSHNELL - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon52" class="icon" style="left:155; top:59" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('46','0359')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0359 on US-231 in BAY County, near FOUNTIAN - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon53" class="icon" style="left:356; top:196" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('02','0044')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0044 on US-19 in CITRUS County, near HOMOSASSA SPRINGS - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon54" class="icon" style="left:419; top:242" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('16','0310')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0310 on US-27 in POLK County, near HAINES CITY - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon55" class="icon" style="left:183; top:64" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('47','0173')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0173 on SR-20 in CALHOUN County, near BLOUNTSTOWN - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon56" class="icon" style="left:225; top:42" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('50','0054')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0054 on US-27 in GADSDEN County, near GEORGIA - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon57" class="icon" style="left:386; top:330" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('17','0361')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0361 on I-75 in SARASOTA County, near NORTH PORT - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon58" class="icon" style="left:235; top:60" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('55','0304')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0304 on I-10 in LEON County, near TALLAHASSEE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon59" class="icon" style="left:499; top:306" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('94','0195')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0195 on SR-70 in ST. LUCIE County, near FT. PIERCE - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon60" class="icon" style="left:469; top:270" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('88','0139')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0139 on SR-60 in INDIAN RIVER County, near YEEHAW JUNCTION - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+          <div id="Icon61" class="icon" style="left:149; top:34" onclick="HighLightIcon(this)">
+            <a href="javascript:OutputCounterData('61','0152')"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="images/Icon1.gif" alt="Counter 0152 on I-10 in WASHINGTON County, near CHIPLEY - Polling DAILY; displays Historical Average in a new browser window."></font></a>
+          </div>
+            
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td><table border="0" width="100%" cellpadding="0">
+  <tr>
+    <td width="20%"><font face="Arial, Helvetica, Verdana" size="2"><img border="0" src="../images/OISLogosm.jpg" width="95" height="50" alt="Logo of the Florida Department of Transportation, Office of Information Systems"></font></td>
+    <td width="60%" align="center"><font face="Arial, Helvetica, Verdana" size="2">E-mail
+      questions and comments to:<br>
+      <a href="mailto:FDOT.ServiceDesk@dot.state.fl.us" title="Service Desk - Opens E-mail Application.">Florida
+      Department of Transportation's Service Desk</a></font></td>
+    <td width="20%" align="right"></td>
+  </tr>
+</table></td>
+    </tr>
+  </table>
+</form>
+
+</body>
+
+</html>
