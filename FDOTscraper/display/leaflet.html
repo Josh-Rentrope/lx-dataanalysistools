@@ -90,41 +90,38 @@ var heat = L.heatLayer(addressPoints).addTo(map);
 var month = "January";
 var day = "Sunday";
 var hour = "0-1";
-
+function updatePoints(){
+	
+	map.removeLayer(heat);
+	var addressPoints = [
+		[28.084948, -81.970250, parseInt(data[month][day][hour]["Main"])/150],
+		[28.094948, -81.960250, parseInt(data[month][day][hour]["Main"])/150],
+		[28.104948, -81.950250, parseInt(data[month][day][hour]["Main"])/150],
+		[28.074948, -81.980250, parseInt(data[month][day][hour]["Contra"])/150],
+		[28.064948, -81.990250, parseInt(data[month][day][hour]["Contra"])/150],
+		//[28.084948, -81.970250, parseInt(data[month][day][hour]["Contra"])/100],
+	];
+	heat = L.heatLayer(addressPoints).addTo(map);
+}
 function changeMonth() {
 	month = document.getElementById("month").value;
 	//console.log("You selected: " + x);
 	console.log(data[month][day][hour]);
-	map.removeLayer(heat);
-	var addressPoints = [
-		[28.084948, -81.950250, parseInt(data[month][day][hour]["Contra"])/1000],
-		[28.084948, -81.990250, parseInt(data[month][day][hour]["Main"])/1000],
-	];
-	heat = L.heatLayer(addressPoints).addTo(map);
+	updatePoints();
 }
 	
 function changeDay() {
 	day = document.getElementById("day").value;
 	//console.log("You selected: " + x);
 	console.log(data[month][day][hour]);
-	map.removeLayer(heat);
-	var addressPoints = [
-		[28.084948, -81.950250, parseInt(data[month][day][hour]["Contra"])/1000],
-		[28.084948, -81.990250, parseInt(data[month][day][hour]["Main"])/1000],
-	];
-	heat = L.heatLayer(addressPoints).addTo(map);
+	updatePoints();
 }
 	
 function changeHour() {
 	hour = document.getElementById("hour").value;
 	//console.log("You selected: " + x);
 	console.log(data[month][day][hour]);
-	map.removeLayer(heat);
-	var addressPoints = [
-		[28.084948, -81.950250, parseInt(data[month][day][hour]["Contra"])/100],
-		[28.084948, -81.990250, parseInt(data[month][day][hour]["Main"])/100],
-	];
-	heat = L.heatLayer(addressPoints).addTo(map);
+	updatePoints();
 }
 </script>
 </body>
