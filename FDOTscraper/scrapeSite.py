@@ -41,7 +41,7 @@ class MyHTMLParser(HTMLParser):
 
 #definitions of semantic data
 dayArray = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]
-monthArray = ["January","February","March","April","May","June","July","August","October","November","December"]
+monthArray = ["January","February","March","April","May","June","July","August","September","October","November","December"]
 timeArray = [str(x%24)+"-"+str((x+1)%24) for x in range(24)]
 direction = "East"
 #print (timeArray)
@@ -59,7 +59,7 @@ class FLDeviceHTMLParser(HTMLParser):
 		for name, value in attrs:
 			if name == 'href' and value[0:10]=="javascript":
 				tupleV = eval(value[28:])
-				self.devices.append([int(tupleV[0]),tupleV[1]])
+				self.devices.append([tupleV[0],tupleV[1]])
 		
 			
 
@@ -78,6 +78,8 @@ deviceParser.feed(htmlData)
 for device in deviceParser.devices:
 	county= device[0]
 	station = device[1]
+	#print(device)	
+	
 	workbook = xlwt.Workbook()
 	for month in range(len(monthArray)):
 		sheet = workbook.add_sheet(monthArray[month])
@@ -92,19 +94,21 @@ for device in deviceParser.devices:
 		sheet.write(row, 3, "ContraDirection")
 		row +=1
 		for day in range(len(dayArray)):
-			curlCommand= """curl -d "DayDropDown="""+str(day)+"""&MonthDropDown="""+str(month)+"""&CountyID="""+str(county)+"""&StationID="""+station+"""\" -H "Content-Type: application/x-www-form-urlencoded" -X POST http://www3.dot.state.fl.us/trafficinformation/CounterData.asp"""
+			curlCommand= """curl -d "DayDropDown="""+str(day)+"""&MonthDropDown="""+str(month)+"""&CountyID="""+str(county)+"""&StationID="""+station+"""&SubmitButton=Submit&ButtonPressed=Submit&Title&Date1&Time1&TotalHours&Direction\" -H "Content-Type: application/x-www-form-urlencoded" -X POST http://www3.dot.state.fl.us/trafficinformation/CounterData.asp"""
+			print(curlCommand)
+			htmlData = None
 			htmlData = os.popen(curlCommand).read()
 			parser = MyHTMLParser()
+			parser.data = []
 			parser.feed(htmlData)
 			for i in range(len(timeArray)):
 				sheet.write(row, 0, dayArray[day])
 				sheet.write(row, 1, timeArray[i])
-				sheet.write(row, 2, parser.data[i][1])
-				sheet.write(row, 3, parser.data[i][2])
+				sheet.write(row, 2, parser.data[i][-2])
+				sheet.write(row, 3, parser.data[i][-1])
 				#sheet.write(row, 3, parser.data[i][2])
 				row+=1
-			#row+=1
-	workbook.save(state+'Station'+str(station)+'.xls')
+	workbook.save('data/'+state+'Station'+str(station)+'.xls')
 
 
 #xl_workbook = xlrd.open_workbook(fname)
