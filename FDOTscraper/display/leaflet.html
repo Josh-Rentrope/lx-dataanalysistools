@@ -68,7 +68,8 @@
 <script src="../src/HeatLayer.js"></script> -->
 
 <script src="leaflet-heat.js"></script>
-<script src="Station0130.json"></script>
+<script src="FLStation0310.json"></script>
+<script src="FLStation0106.json"></script>
 
 <!--<script src="http://leaflet.github.io/Leaflet.markercluster/example/realworld.10000.js"></script>-->
 <script>
@@ -85,20 +86,23 @@ var addressPoints = [
 	[28.074948, -81.970250, "80"],
 ];
 //addressPoints = addressPoints.map(function (p) { return [p[0], p[1]]; });
-
 var heat = L.heatLayer(addressPoints).addTo(map);
 var month = "January";
 var day = "Sunday";
 var hour = "0-1";
 function updatePoints(){
-	
 	map.removeLayer(heat);
 	var addressPoints = [
-		[28.084948, -81.970250, parseInt(data[month][day][hour]["Main"])/150],
-		[28.094948, -81.960250, parseInt(data[month][day][hour]["Main"])/150],
-		[28.104948, -81.950250, parseInt(data[month][day][hour]["Main"])/150],
-		[28.074948, -81.980250, parseInt(data[month][day][hour]["Contra"])/150],
-		[28.064948, -81.990250, parseInt(data[month][day][hour]["Contra"])/150],
+		[28.232388, -81.649601, parseInt(station0310[month][day][hour]["Main"])/150],
+		[28.242388, -81.639601, parseInt(station0310[month][day][hour]["Main"])/150],
+		[28.252388, -81.629601, parseInt(station0310[month][day][hour]["Main"])/150],
+		[28.222388, -81.659601, parseInt(station0310[month][day][hour]["Contra"])/150],
+		[28.212388, -81.669601, parseInt(station0310[month][day][hour]["Contra"])/150],
+		[28.002257, -82.326871, parseInt(station0106[month][day][hour]["Main"])/150],
+		[28.003337, -82.318663, parseInt(station0106[month][day][hour]["Main"])/150],
+		[28.004418, -82.312329, parseInt(station0106[month][day][hour]["Main"])/150],
+		[28.000432, -82.333624, parseInt(station0106[month][day][hour]["Contra"])/150],
+		[27.998525, -82.339763, parseInt(station0106[month][day][hour]["Contra"])/150],
 		//[28.084948, -81.970250, parseInt(data[month][day][hour]["Contra"])/100],
 	];
 	heat = L.heatLayer(addressPoints).addTo(map);
@@ -106,21 +110,21 @@ function updatePoints(){
 function changeMonth() {
 	month = document.getElementById("month").value;
 	//console.log("You selected: " + x);
-	console.log(data[month][day][hour]);
+	//console.log(station0310[month][day][hour]);
 	updatePoints();
 }
 	
 function changeDay() {
 	day = document.getElementById("day").value;
 	//console.log("You selected: " + x);
-	console.log(data[month][day][hour]);
+	//console.log(station0310[month][day][hour]);
 	updatePoints();
 }
 	
 function changeHour() {
 	hour = document.getElementById("hour").value;
 	//console.log("You selected: " + x);
-	console.log(data[month][day][hour]);
+	//console.log(station0310[month][day][hour]);
 	updatePoints();
 }
 </script>
