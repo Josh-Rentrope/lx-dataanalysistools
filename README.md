@@ -11,4 +11,15 @@ python scraper.py
 python scraper.py <county number> <station string>
 ```
 
+## Display ##
 
+There are a couple methods to display the data.
+
+### DisplayData.py ###
+You can visually see a subsection of data generated from the Traffic Volume Scraper
+```
+python displayData.py <excel file of data>
+```
+
+### Heat Map ###
+In display, there's an html for a heat map. This will be modified for the data generated from the website
