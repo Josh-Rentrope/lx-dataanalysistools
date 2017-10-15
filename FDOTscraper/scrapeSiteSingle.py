@@ -47,14 +47,15 @@ monthArray = ["January","February","March","April","May","June","July","August",
 timeArray = [str(x%24)+"-"+str((x+1)%24) for x in range(24)]
 direction = "East"
 #print (timeArray)
-county=53
-station = "0247"
+county=16
+station = "0310"
 state = "FL"
 if len(sys.argv) == 3:
 	county = int(sys.argv[1])
 	station = sys.argv[2]
 
 workbook = xlwt.Workbook()
+json = "data = {"
 for month in range(len(monthArray)):
 	sheet = workbook.add_sheet(monthArray[month])
 	row = 0;
@@ -67,6 +68,7 @@ for month in range(len(monthArray)):
 	sheet.write(row, 2, "Direction")
 	sheet.write(row, 3, "ContraDirection")
 	row +=1
+	json += "'"+monthArray[month]+"':{"
 	for day in range(len(dayArray)):
 		curlCommand= """curl -d "DayDropDown="""+str(day)+"""&MonthDropDown="""+str(month)+"""&CountyID="""+str(county)+"""&StationID="""+station+"""&SubmitButton=Submit&ButtonPressed=Submit&Title&Date1&Time1&TotalHours&Direction\" -H "Content-Type: application/x-www-form-urlencoded" -X POST http://www3.dot.state.fl.us/trafficinformation/CounterData.asp"""
 		print(curlCommand)
@@ -75,13 +77,22 @@ for month in range(len(monthArray)):
 		parser = MyHTMLParser()
 		parser.data = []
 		parser.feed(htmlData)
+		json += "'"+dayArray[day]+"':{"
 		for i in range(len(timeArray)):
 			sheet.write(row, 0, dayArray[day])
 			sheet.write(row, 1, timeArray[i])
 			sheet.write(row, 2, parser.data[i][-2])
 			sheet.write(row, 3, parser.data[i][-1])
+			
+			json += "'"+timeArray[i]+"':{'Main':"+parser.data[i][-2]+",'Contra':"+parser.data[i][-1]+"}" + ","*int(i!=len(timeArray)-1)
 			#sheet.write(row, 3, parser.data[i][2])
 			row+=1
+		json += "}" + (","*int(day!=len(dayArray)-1))
+	json += "}" + (","*int(month!=len(monthArray)-1))
+json+="}"
+#print(json)
+outfile = open(state+'Station'+str(station)+'.json',"w")
+outfile.write(json)
 workbook.save(state+'Station'+str(station)+'.xls')
 
 
