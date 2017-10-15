@@ -74,8 +74,8 @@ class FLDeviceHTMLParser(HTMLParser):
 htmlData = open("devices.html").read()
 deviceParser = FLDeviceHTMLParser()
 deviceParser.feed(htmlData)
-#print(deviceParser.devices)
-for device in deviceParser.devices:
+print(deviceParser.devices)
+for device in deviceParser.devices[0:0]:
 	county= device[0]
 	station = device[1]
 	#print(device)	
